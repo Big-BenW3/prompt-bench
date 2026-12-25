@@ -1,0 +1,25 @@
+{
+  "name": "prompt-bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source, self-hosted LLM benchmark harness. Clone, add your keys, test models against our suites.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w harness && npm run build -w sandbox && npm run build -w cli",
+    "build:web": "npm run build -w web",
+    "dev:web": "npm run dev -w web",
+    "test": "npm run test -w harness",
+    "cli": "tsx packages/cli/src/index.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

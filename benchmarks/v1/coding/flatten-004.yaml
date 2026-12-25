@@ -1,0 +1,23 @@
+id: coding/flatten-004
+suite: coding
+version: 1.0.0
+difficulty: medium
+description: Python one-level flattening of a list of lists
+prompt:
+  system: "You write correct, simple Python code."
+  user: |
+    Implement the following function in a single ```python code block. Output only the code block, with no explanation.
+
+    Define: flatten(lst) -> list
+    It flattens a list by one level: each element of lst that is a list has its items spliced into the result in order, and each non-list element is kept as-is. For example flatten([[1, 2], 3, [4]]) returns [1, 2, 3, 4]. Only one level is flattened; lists nested inside those lists stay intact.
+validator:
+  type: code_test
+  language: python
+  tests: |
+    assert flatten([]) == [], "empty list"
+    assert flatten([[1, 2], [3, 4]]) == [1, 2, 3, 4], "list of lists"
+    assert flatten([[1, 2], 3, [4]]) == [1, 2, 3, 4], "mixed elements"
+    assert flatten([1, 2, 3]) == [1, 2, 3], "no nested lists"
+    assert flatten([[], [1], []]) == [1], "empty sublists"
+    assert flatten([[[1, 2]], 3]) == [[1, 2], 3], "only one level flattened"
+tags: [python, lists]

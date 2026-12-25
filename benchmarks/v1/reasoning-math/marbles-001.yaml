@@ -1,0 +1,16 @@
+id: reasoning-math/marbles-001
+suite: reasoning-math
+version: 1.0.0
+difficulty: easy
+description: Marbles given away then bought - two-step subtraction and addition, answer 31
+prompt:
+  system: "You solve grade-school math word problems carefully."
+  user: |
+    Solve the following problem. Show brief reasoning, then give the final numeric answer clearly on its own line labelled "Answer:".
+
+    Sara had 24 marbles. She gave one third of them to her brother, then bought 15 more marbles from a shop. How many marbles does Sara have now?
+validator:
+  type: numeric_tolerance
+  expected: 31
+  tolerance: 0.01
+tags: [arithmetic, multi-step]

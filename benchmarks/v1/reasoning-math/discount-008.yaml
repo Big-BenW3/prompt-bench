@@ -1,0 +1,16 @@
+id: reasoning-math/discount-008
+suite: reasoning-math
+version: 1.0.0
+difficulty: medium
+description: Percentage discount plus fixed shipping, answer 66 dollars
+prompt:
+  system: "You solve grade-school math word problems carefully."
+  user: |
+    Solve the following problem. Show brief reasoning, then give the final numeric answer clearly on its own line labelled "Answer:".
+
+    A jacket originally costs 80 dollars. It is sold at 25 percent off, and then a flat shipping charge of 6 dollars is added. How many dollars does the buyer pay in total?
+validator:
+  type: numeric_tolerance
+  expected: 66
+  tolerance: 0.01
+tags: [arithmetic, percent, money]

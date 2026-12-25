@@ -1,0 +1,16 @@
+id: classification/sentiment-neutral-003
+suite: classification
+version: 1.0.0
+difficulty: medium
+description: Neutral sentiment label for a factual product description with no evaluative language
+prompt:
+  system: "You classify text with exactly one label."
+  user: |
+    Classify the sentiment of the following text as exactly one of: positive, negative, neutral
+    Reply with only the label, nothing else.
+
+    "The meeting room seats ten people and contains a whiteboard, a projector, and twelve chairs. Windows face north and the room is available on weekdays."
+validator:
+  type: exact
+  expected: neutral
+tags: [sentiment, label]

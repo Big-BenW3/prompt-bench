@@ -1,0 +1,24 @@
+id: long-context/keybox-code-001
+suite: long-context
+version: 1.0.0
+difficulty: easy
+description: Needle fact (storage key box code) placed early in a village hall handbook extract
+prompt:
+  system: "You answer questions about a document using only information in the document."
+  user: |
+    Read the document below. Then reply with only the code for the key box of the north storage room, exactly as written. No other text.
+
+    {{document}}
+fixtures:
+  document: |
+    Welcome to the Milford Village Hall handbook. This extract covers the practical arrangements that apply to everyone who hires the hall, from sports clubs and church groups to wedding parties and weekly exercise classes. Please read the whole handbook before your booking, because many small details in it save time on the day and help our volunteer caretakers. The north storage room, behind the stage at the rear of the building, holds the spare chairs, trestle tables, and a locked key box for the side entrance. The key box code for the north storage room is KX-7391. Only group leaders who have signed the key holder register may use that code, and it must never be written on public posters or shared in group chats.
+
+    Cleaning is the responsibility of every hiring group. Tables should be wiped down, chairs stacked in the marked bays, and the kitchen left with the ovens off and all taps fully closed. Rubbish bags must be tied and placed in the wheeled bins by the car park gate, not left in the corridor. The caretaker will inspect the hall the following morning and will report any damage or excessive mess to the bookings secretary.
+
+    Bookings are taken in diary order and confirmed once the deposit has been received. Wedding bookings may reserve the hall from Friday afternoon until Sunday midday, while ordinary evening hires usually run from seven until eleven. Music must stop by the advertised finish time because the hall sits in a residential lane and our licence is strict about noise after dark. Decorations may be fixed with the removable hooks provided in the kitchen drawer, but pins, tape, and blu-tack are not permitted on the painted walls or the noticeboards.
+
+    Lost property is collected after every event and kept in the labelled crate beside the caretaker's office for one month. Items still unclaimed after that period are donated to the charity shop on the high street, except for phones and wallets, which are handed to the police station desk. Parking is available in the main car park and in the overflow field when the ground is dry; the lane in front of the hall must always be kept clear for emergency vehicles. Finally, hirers are reminded that the defibrillator is kept in the entrance porch cabinet and that the first aid box hangs beside the kitchen door.
+validator:
+  type: exact
+  expected: KX-7391
+tags: [needle, early, retrieval]

@@ -1,0 +1,15 @@
+id: instruction-following/both-keywords-008
+suite: instruction-following
+version: 1.0.0
+difficulty: easy
+description: Output sentence must contain both required keywords anchor and harbor
+prompt:
+  system: "You follow writing instructions precisely."
+  user: |
+    Write one sentence about a fishing boat returning to shore at dusk.
+    Your sentence must contain both of these words exactly as written, in lowercase: anchor and harbor
+    Output only the sentence.
+validator:
+  type: contains
+  expected: ["anchor", "harbor"]
+tags: [contains, keywords]

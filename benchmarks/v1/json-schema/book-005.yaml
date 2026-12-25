@@ -1,0 +1,30 @@
+id: json-schema/book-005
+suite: json-schema
+version: 1.0.0
+difficulty: easy
+description: Extract book metadata from a catalogue blurb
+prompt:
+  system: "You extract data. Respond with JSON only."
+  user: |
+    Extract book metadata from the following catalogue entry:
+    {{entry}}
+fixtures:
+  entry: |
+    "The Salt Road Home" by Priya Nair, published in 2021 by Harbour Lane Press.
+    A historical novel of 384 pages following a spice trader's family across three generations.
+    ISBN 978-1-4028-9462-6. Listed under Historical Fiction.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    title: { type: string }
+    author: { type: string }
+    publication_year: { type: integer }
+    pages: { type: integer }
+    genre: { type: string }
+    isbn: { type: string }
+  required: [title, author, publication_year, pages, genre, isbn]
+validator:
+  type: json_schema
+  strict: true
+tags: [extraction, json, books]

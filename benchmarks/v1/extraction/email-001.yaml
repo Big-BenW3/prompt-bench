@@ -1,0 +1,22 @@
+id: extraction/email-001
+suite: extraction
+version: 1.0.0
+difficulty: easy
+description: Extract the sender email address from a message header block
+prompt:
+  system: "You extract exact values from text."
+  user: |
+    Reply with only the sender's email address from the following message header. No other text, no punctuation around it.
+    {{text}}
+fixtures:
+  text: |
+    From: Priya Raman <priya.raman@northfield.example>
+    To: Support Desk <support@northfield.example>
+    Subject: Invoice copy for account 4419
+    Date: Tue, 12 May 2026 09:14:22 +0100
+
+    Hello, could you please resend a copy of our May invoice?
+validator:
+  type: exact
+  expected: priya.raman@northfield.example
+tags: [email, exact]

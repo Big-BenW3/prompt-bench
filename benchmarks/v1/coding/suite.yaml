@@ -1,0 +1,4 @@
+id: coding
+title: Coding
+description: Implement a small function from a precise signature; hidden assert-based tests grade the code block.
+metric: hidden test pass rate

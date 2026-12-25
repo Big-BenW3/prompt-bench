@@ -1,0 +1,24 @@
+id: coding/clamp-002
+suite: coding
+version: 1.0.0
+difficulty: easy
+description: Python clamp restricting a value to an inclusive range
+prompt:
+  system: "You write correct, simple Python code."
+  user: |
+    Implement the following function in a single ```python code block. Output only the code block, with no explanation.
+
+    Define: clamp(x, lo, hi)
+    It returns x limited to the inclusive range [lo, hi]: if x is below lo it returns lo, if x is above hi it returns hi, otherwise it returns x. Assume lo <= hi. It must work for integers and floats.
+validator:
+  type: code_test
+  language: python
+  tests: |
+    assert clamp(5, 1, 10) == 5, "inside range"
+    assert clamp(-3, 1, 10) == 1, "below range"
+    assert clamp(99, 1, 10) == 10, "above range"
+    assert clamp(1, 1, 10) == 1, "at lower bound"
+    assert clamp(10, 1, 10) == 10, "at upper bound"
+    assert clamp(2.5, 0.0, 2.0) == 2.0, "floats"
+    assert clamp(7, 7, 7) == 7, "equal bounds"
+tags: [python, numbers]

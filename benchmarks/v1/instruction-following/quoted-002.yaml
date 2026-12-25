@@ -1,0 +1,15 @@
+id: instruction-following/quoted-002
+suite: instruction-following
+version: 1.0.0
+difficulty: easy
+description: Entire single-line output must be wrapped in double quotes
+prompt:
+  system: "You follow formatting instructions precisely."
+  user: |
+    Reply with a greeting for a morning team meeting.
+    Wrap your entire reply in double quotes, so the first character is a double quote and the last character is a double quote.
+    Keep the reply to a single line with no text outside the quotes.
+validator:
+  type: regex
+  pattern: '^".*"$'
+tags: [regex, quoting]

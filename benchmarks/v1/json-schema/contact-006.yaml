@@ -1,0 +1,31 @@
+id: json-schema/contact-006
+suite: json-schema
+version: 1.0.0
+difficulty: easy
+description: Extract a contact card from a signature block
+prompt:
+  system: "You extract data. Respond with JSON only."
+  user: |
+    Extract a contact card from the following email signature:
+    {{signature}}
+fixtures:
+  signature: |
+    Best regards,
+    Daniel Okafor
+    Senior Support Engineer | Brightpath Systems
+    daniel.okafor@brightpath.example
+    Direct: +44 20 7946 0958
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    full_name: { type: string }
+    role: { type: string }
+    company: { type: string }
+    email: { type: string }
+    phone: { type: string }
+  required: [full_name, role, company, email, phone]
+validator:
+  type: json_schema
+  strict: true
+tags: [extraction, json, contacts]

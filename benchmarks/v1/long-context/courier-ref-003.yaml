@@ -1,0 +1,24 @@
+id: long-context/courier-ref-003
+suite: long-context
+version: 1.0.0
+difficulty: medium
+description: Needle fact (courier reference) placed late in wholesale bakery delivery notes
+prompt:
+  system: "You answer questions about a document using only information in the document."
+  user: |
+    Read the document below. Then reply with only the courier reference number for the flour delivery to the north depot, exactly as written. No other text.
+
+    {{document}}
+fixtures:
+  document: |
+    These operating notes describe the daily routine at the Hartley Wholesale Bakery, where bread, rolls, and morning pastries are produced for shops and cafes across the county. The working day begins long before dawn, when the first bakers arrive to scale and mix the doughs and to check that the ovens have reached an even heat throughout. Delivery drivers then load their vans in route order, always placing the lighter items on top and keeping the trays of rolls away from the hot oven doors. A clean counter and swept floor at the end of each shift are treated as part of the baking itself.
+
+    Ordering is handled by telephone and by a simple web form, and the office confirms every standing order on Friday afternoon. Customers may vary their usual quantities for holidays and special events, but changes received after the morning cut-off cannot always be honoured, since the flour for the next day is weighed out the evening before. The office also keeps a list of allergen information for every product, and drivers are instructed never to guess at ingredients when a customer asks about them at the door.
+
+    Quality checks run through the day rather than being left to the end. The head baker slices a sample loaf from each batch, checks the crumb for evenness, and notes the weight of the finished bread against the target for that line. Anything that falls short is discounted for staff purchase rather than sent out, and the reasons are recorded in the batch book so that faults in a particular sack of flour or a drifting oven thermostat can be spotted early.
+
+    Supplies arrive on a rolling schedule agreed with each supplier, and the storekeeper signs for every pallet at the north depot gate before it is moved inside. Flour, sugar, and dried yeast come in regularly, while butter and eggs are delivered several times each week in refrigerated vehicles. For the most recent flour consignment to the north depot, the courier reference is RL-60418, and the storekeeper asks that this reference be quoted in full on any correspondence about delayed or damaged pallets. Deliveries should be checked against the paperwork before the driver leaves, because shortages reported days later are much harder to resolve with the supplier. The notes close with a reminder that the yard gate is locked at nine each evening and that early drivers should use the bell by the office door.
+validator:
+  type: exact
+  expected: RL-60418
+tags: [needle, late, retrieval]

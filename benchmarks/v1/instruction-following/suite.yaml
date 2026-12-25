@@ -1,0 +1,4 @@
+id: instruction-following
+title: Instruction Following
+description: Single verifiable formatting and content constraints, checked mechanically without a judge.
+metric: constraint satisfaction rate

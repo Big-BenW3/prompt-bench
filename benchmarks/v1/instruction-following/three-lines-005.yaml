@@ -1,0 +1,14 @@
+id: instruction-following/three-lines-005
+suite: instruction-following
+version: 1.0.0
+difficulty: medium
+description: Output must be at least three non-empty lines (a three-line poem has no trailing extra lines after trim)
+prompt:
+  system: "You follow formatting instructions precisely."
+  user: |
+    Write a poem about rain on a tin roof.
+    Your poem must have exactly 3 lines, with no title and no commentary before or after the poem.
+validator:
+  type: regex
+  pattern: '^[^\n]+\n[^\n]+\n[^\n]+$'
+tags: [regex, line-count]

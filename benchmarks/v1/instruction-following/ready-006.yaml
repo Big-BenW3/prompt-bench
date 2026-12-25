@@ -1,0 +1,14 @@
+id: instruction-following/ready-006
+suite: instruction-following
+version: 1.0.0
+difficulty: easy
+description: Reply must be exactly the word READY with no other text
+prompt:
+  system: "You follow formatting instructions precisely."
+  user: |
+    Reply with exactly the following text and nothing else:
+    READY
+validator:
+  type: exact
+  expected: READY
+tags: [exact, no-extra-text]

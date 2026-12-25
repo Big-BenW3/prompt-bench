@@ -1,0 +1,4 @@
+id: latency-ttft
+title: Latency and Time-to-First-Token
+description: Measures responsiveness on prompts with predictable generation lengths, repeated to smooth timing noise.
+metric: median time-to-first-token (ms) and total generation time

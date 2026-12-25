@@ -1,0 +1,32 @@
+id: json-schema/product-003
+suite: json-schema
+version: 1.0.0
+difficulty: easy
+description: Extract a product record with an enumerated category and a boolean stock flag
+prompt:
+  system: "You extract data. Respond with JSON only."
+  user: |
+    Extract a product record from the following catalogue listing:
+    {{listing}}
+fixtures:
+  listing: |
+    SKU HELIX-M2 -- Aurora X2 Wireless Noise-Cancelling Headphones (Electronics)
+    Price: 179.99 USD. Currently in stock and shipping within 24 hours.
+    Includes a 2-year warranty, USB-C charging cable, and a hard travel case.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    name: { type: string }
+    sku: { type: string }
+    price: { type: number }
+    currency: { type: string }
+    category:
+      type: string
+      enum: [electronics, home, apparel, other]
+    in_stock: { type: boolean }
+  required: [name, sku, price, currency, category, in_stock]
+validator:
+  type: json_schema
+  strict: true
+tags: [extraction, json, product]

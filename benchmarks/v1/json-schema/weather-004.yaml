@@ -1,0 +1,31 @@
+id: json-schema/weather-004
+suite: json-schema
+version: 1.0.0
+difficulty: medium
+description: Extract a weather report with enumerated condition and numeric measurements
+prompt:
+  system: "You extract data. Respond with JSON only. Convert Fahrenheit readings to Celsius and miles per hour to kilometres per hour."
+  user: |
+    Extract a weather report from the following bulletin:
+    {{bulletin}}
+fixtures:
+  bulletin: |
+    Weather bulletin for Reykjavik, issued 2026-01-18 09:00 UTC.
+    Conditions today: snow showers with gusty winds. Temperature near -4 degrees Celsius, humidity 86 percent, winds gusting to 54 kilometres per hour.
+    Expect clearing skies by evening with temperatures falling further overnight.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    city: { type: string }
+    condition:
+      type: string
+      enum: [sunny, cloudy, rainy, snowy, windy]
+    temperature_c: { type: number }
+    humidity_percent: { type: integer }
+    wind_kph: { type: number }
+  required: [city, condition, temperature_c, humidity_percent, wind_kph]
+validator:
+  type: json_schema
+  strict: true
+tags: [extraction, json, weather]

@@ -1,0 +1,17 @@
+id: reasoning-math/cookies-003
+suite: reasoning-math
+version: 1.0.0
+difficulty: easy
+description: Cookies baked minus cookies sold, JSON answer field, answer 14
+prompt:
+  system: "You solve grade-school math word problems carefully."
+  user: |
+    Solve the following problem with brief reasoning, then end your reply with a JSON object of the form {"answer": <number>} giving the final answer.
+
+    Lena baked 6 trays of cookies with 12 cookies on each tray. She sold 58 cookies at a bake sale. How many cookies are left?
+validator:
+  type: numeric_tolerance
+  expected: 14
+  tolerance: 0.01
+  field: answer
+tags: [arithmetic, json-answer]

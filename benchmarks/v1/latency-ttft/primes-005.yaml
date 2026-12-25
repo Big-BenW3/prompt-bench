@@ -1,0 +1,14 @@
+id: latency-ttft/primes-005
+suite: latency-ttft
+version: 1.0.0
+difficulty: medium
+description: List the first 30 prime numbers - medium predictable output
+repeats: 3
+prompt:
+  system: "You follow instructions exactly and respond without any preamble."
+  user: |
+    List the first 30 prime numbers in increasing order, separated by commas.
+    Output only the list, nothing else.
+validator:
+  type: latency
+tags: [latency, ttft, counting]

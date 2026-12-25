@@ -1,0 +1,4 @@
+id: long-context
+title: Long-Context Retrieval
+description: Retrieve a specific fact buried in several hundred words of unrelated filler text.
+metric: exact-match accuracy on the buried fact

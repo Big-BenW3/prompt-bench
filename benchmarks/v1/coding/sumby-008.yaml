@@ -1,0 +1,23 @@
+id: coding/sumby-008
+suite: coding
+version: 1.0.0
+difficulty: medium
+description: JavaScript sumBy summing a callback applied to each element
+prompt:
+  system: "You write correct, simple JavaScript code."
+  user: |
+    Implement the following function in a single ```javascript code block. Output only the code block, with no explanation.
+
+    Define: function sumBy(arr, fn)
+    It returns the sum of fn(element) for every element of arr. sumBy([], fn) returns 0. For example sumBy([1, 2, 3], x => x * 2) returns 12, and sumBy([{v: 1}, {v: 2}], o => o.v) returns 3.
+validator:
+  type: code_test
+  language: javascript
+  tests: |
+    const assert = require('assert');
+    assert.strictEqual(sumBy([1, 2, 3], x => x * 2), 12);
+    assert.strictEqual(sumBy([], x => x), 0);
+    assert.strictEqual(sumBy([{v: 1}, {v: 2}, {v: 3}], o => o.v), 6);
+    assert.strictEqual(sumBy([1.5, 2.5], x => x), 4);
+    assert.strictEqual(sumBy(["a", "bb", "ccc"], s => s.length), 6);
+tags: [javascript, arrays, callbacks]

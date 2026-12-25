@@ -1,0 +1,4 @@
+id: reasoning-math
+title: Reasoning and Mathematics
+description: Grade-school multi-step word problems with a single unambiguous numeric answer.
+metric: accuracy within stated numeric tolerance

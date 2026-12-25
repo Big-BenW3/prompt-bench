@@ -1,0 +1,14 @@
+id: latency-ttft/poem-003
+suite: latency-ttft
+version: 1.0.0
+difficulty: easy
+description: Write an 8-line poem - fixed line-count output
+repeats: 3
+prompt:
+  system: "You write short poems on request."
+  user: |
+    Write a short poem about autumn leaves falling in a quiet park.
+    The poem must have exactly 8 lines. Output only the poem, with no title or commentary.
+validator:
+  type: latency
+tags: [latency, ttft, generation]

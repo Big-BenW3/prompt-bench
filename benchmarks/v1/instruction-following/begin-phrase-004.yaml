@@ -1,0 +1,15 @@
+id: instruction-following/begin-phrase-004
+suite: instruction-following
+version: 1.0.0
+difficulty: easy
+description: "Output must contain the exact opening phrase 'Here is the summary:' (contains validator cannot check position, so this tests inclusion of the required phrase)"
+prompt:
+  system: "You follow formatting instructions precisely."
+  user: |
+    Summarize the following sentence in your own words: "The local library will extend its weekend opening hours starting next month because visitor numbers have doubled."
+    Begin your reply with the exact phrase: Here is the summary:
+    Then give your one-sentence summary on the same or following line.
+validator:
+  type: contains
+  expected: 'Here is the summary:'
+tags: [contains, prefix]

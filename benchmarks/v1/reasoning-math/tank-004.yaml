@@ -1,0 +1,17 @@
+id: reasoning-math/tank-004
+suite: reasoning-math
+version: 1.0.0
+difficulty: medium
+description: Water tank drained then topped up, JSON answer field, answer 170 litres
+prompt:
+  system: "You solve grade-school math word problems carefully."
+  user: |
+    Solve the following problem with brief reasoning, then end your reply with a JSON object of the form {"answer": <number>} giving the final answer.
+
+    A tank holds 450 litres of water. It drains at 75 litres per minute for 4 minutes, then 20 litres are added back. How many litres are in the tank now?
+validator:
+  type: numeric_tolerance
+  expected: 170
+  tolerance: 0.01
+  field: answer
+tags: [arithmetic, rates, json-answer]

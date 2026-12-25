@@ -1,0 +1,17 @@
+id: reasoning-math/savings-005
+suite: reasoning-math
+version: 1.0.0
+difficulty: medium
+description: Wages over several weeks minus spending, JSON answer field, answer 662 dollars
+prompt:
+  system: "You solve grade-school math word problems carefully."
+  user: |
+    Solve the following problem with brief reasoning, then end your reply with a JSON object of the form {"answer": <number>} giving the final answer.
+
+    Jonas earns 18 dollars per hour and works 7 hours per week for 6 weeks. He then spends 94 dollars on a bicycle. How many dollars does he have left?
+validator:
+  type: numeric_tolerance
+  expected: 662
+  tolerance: 0.01
+  field: answer
+tags: [arithmetic, money, json-answer]

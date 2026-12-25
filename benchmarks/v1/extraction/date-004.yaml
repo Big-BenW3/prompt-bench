@@ -1,0 +1,21 @@
+id: extraction/date-004
+suite: extraction
+version: 1.0.0
+difficulty: medium
+description: Convert a written delivery date to ISO YYYY-MM-DD format
+prompt:
+  system: "You extract and reformat values exactly as instructed."
+  user: |
+    Reply with only the delivery date from the following note, converted to ISO format YYYY-MM-DD. No other text.
+    {{text}}
+fixtures:
+  text: |
+    Hi Sam,
+    Your order will be delivered on March 14, 2026, between 9am and noon.
+    Please keep the side gate unlocked so the driver can leave the parcel by the porch if you are out.
+    Thanks,
+    Dispatch Team
+validator:
+  type: exact
+  expected: 2026-03-14
+tags: [date, iso, exact]

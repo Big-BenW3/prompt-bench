@@ -1,0 +1,14 @@
+id: latency-ttft/count-001
+suite: latency-ttft
+version: 1.0.0
+difficulty: easy
+description: Count from 1 to 20 as a comma-separated list - short predictable output
+repeats: 3
+prompt:
+  system: "You follow instructions exactly and respond without any preamble."
+  user: |
+    Count from 1 to 20 and output the numbers as a single comma-separated list, like: 1, 2, 3
+    Output only the list, nothing else.
+validator:
+  type: latency
+tags: [latency, ttft, counting]

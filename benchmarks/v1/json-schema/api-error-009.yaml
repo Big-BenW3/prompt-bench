@@ -1,0 +1,32 @@
+id: json-schema/api-error-009
+suite: json-schema
+version: 1.0.0
+difficulty: medium
+description: Extract a nested API error object from a log line
+prompt:
+  system: "You extract data. Respond with JSON only."
+  user: |
+    Extract an API error object from the following log line:
+    {{log_line}}
+fixtures:
+  log_line: |
+    2026-05-02T14:22:10Z ERROR request_id=req_8f31ac92 handler=POST /v1/orders code=RATE_LIMITED message="Too many requests, retry after 30 seconds" retryable=true
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    error:
+      type: object
+      additionalProperties: false
+      properties:
+        code: { type: string }
+        message: { type: string }
+        retryable: { type: boolean }
+      required: [code, message, retryable]
+    request_id: { type: string }
+    timestamp: { type: string }
+  required: [error, request_id, timestamp]
+validator:
+  type: json_schema
+  strict: true
+tags: [extraction, json, nested]

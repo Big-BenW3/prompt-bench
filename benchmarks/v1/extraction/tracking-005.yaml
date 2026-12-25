@@ -1,0 +1,21 @@
+id: extraction/tracking-005
+suite: extraction
+version: 1.0.0
+difficulty: easy
+description: Extract the carrier tracking code from a shipping notification
+prompt:
+  system: "You extract exact values from text."
+  user: |
+    Reply with only the tracking code from the following shipping notification. No other text.
+    {{text}}
+fixtures:
+  text: |
+    Your parcel is on its way!
+    Carrier: UPS
+    Tracking: 1Z884W303034418729
+    Estimated delivery: Thursday before 7pm
+    Track additional parcels from your account page using the same sign-in.
+validator:
+  type: exact
+  expected: 1Z884W303034418729
+tags: [tracking, exact]

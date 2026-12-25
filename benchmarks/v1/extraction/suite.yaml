@@ -1,0 +1,4 @@
+id: extraction
+title: Extraction
+description: Pull one exact value out of surrounding text and reply with that value only.
+metric: exact-match accuracy after whitespace normalization

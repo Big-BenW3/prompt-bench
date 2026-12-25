@@ -1,0 +1,19 @@
+id: extraction/price-003
+suite: extraction
+version: 1.0.0
+difficulty: easy
+description: Extract the sale price from a product listing
+prompt:
+  system: "You extract exact values from text."
+  user: |
+    Reply with only the current sale price, exactly as written including the currency symbol, from the following listing. No other text.
+    {{text}}
+fixtures:
+  text: |
+    Trailhead 65L Backpack - Summit Range
+    Was $329.99, now on sale for $249.99 while stocks last.
+    Free returns within 60 days. Rain cover included.
+validator:
+  type: exact
+  expected: $249.99
+tags: [price, exact]

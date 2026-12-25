@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install (workspaces)
+        run: npm install
+      - name: Validate benchmark YAML
+        run: |
+          npm run build -w harness
+          node --input-type=module -e "
+            import { loadBenchmarks, findBenchmarksDir } from './packages/harness/dist/index.js';
+            const suites = loadBenchmarks(findBenchmarksDir());
+            const total = suites.reduce((n, s) => n + s.cases.length, 0);
+            console.log('suites:', suites.map(s => s.id + '(' + s.cases.length + ')').join(', '));
+            console.log('total cases:', total);
+            if (total < 40) { console.error('expected >= 40 cases'); process.exit(1); }
+          "
+      - name: Unit tests
+        run: npm test
+      - name: Build CLI + sandbox
+        run: npm run build
+      - name: Smoke run (mock provider, no keys needed)
+        run: node packages/cli/dist/index.js run --suite latency-ttft --models mock:mock-fast --no-store
+      - name: Build web
+        run: npm run build:web

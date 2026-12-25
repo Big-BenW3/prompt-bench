@@ -1,0 +1,16 @@
+id: classification/sentiment-negative-002
+suite: classification
+version: 1.0.0
+difficulty: easy
+description: Negative sentiment label for a frustrated complaint
+prompt:
+  system: "You classify text with exactly one label."
+  user: |
+    Classify the sentiment of the following review as exactly one of: positive, negative, neutral
+    Reply with only the label, nothing else.
+
+    "Terrible experience - the headphones broke after two days, support took a week to reply, and they refused a refund. Complete waste of money."
+validator:
+  type: exact
+  expected: negative
+tags: [sentiment, label]

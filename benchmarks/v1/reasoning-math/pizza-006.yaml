@@ -1,0 +1,16 @@
+id: reasoning-math/pizza-006
+suite: reasoning-math
+version: 1.0.0
+difficulty: easy
+description: Pizza slices total minus slices eaten, answer 27
+prompt:
+  system: "You solve grade-school math word problems carefully."
+  user: |
+    Solve the following problem. Show brief reasoning, then give the final numeric answer clearly on its own line labelled "Answer:".
+
+    A party orders 5 pizzas with 8 slices each. During the evening 13 slices are eaten. How many slices remain?
+validator:
+  type: numeric_tolerance
+  expected: 27
+  tolerance: 0.01
+tags: [arithmetic, multi-step]

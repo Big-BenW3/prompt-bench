@@ -1,0 +1,4 @@
+id: json-schema
+title: JSON Schema Adherence
+description: Extract structured data from messy source text and return JSON matching a strict schema.
+metric: strict schema pass rate

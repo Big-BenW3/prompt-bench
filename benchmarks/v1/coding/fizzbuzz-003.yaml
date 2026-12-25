@@ -1,0 +1,23 @@
+id: coding/fizzbuzz-003
+suite: coding
+version: 1.0.0
+difficulty: medium
+description: Python fizzbuzz returning a list for 1..n with Fizz, Buzz, and FizzBuzz substitutions
+prompt:
+  system: "You write correct, simple Python code."
+  user: |
+    Implement the following function in a single ```python code block. Output only the code block, with no explanation.
+
+    Define: fizzbuzz(n) -> list
+    It returns a list for the numbers 1 through n inclusive. Each number divisible by 3 is replaced with the string "Fizz", each number divisible by 5 is replaced with "Buzz", and each number divisible by both 3 and 5 is replaced with "FizzBuzz". All other numbers stay as integers. fizzbuzz(0) returns an empty list. Assume n is a non-negative integer.
+validator:
+  type: code_test
+  language: python
+  tests: |
+    assert fizzbuzz(0) == [], "zero gives empty list"
+    assert fizzbuzz(3) == [1, 2, "Fizz"], "first three"
+    assert fizzbuzz(5)[4] == "Buzz", "five is Buzz"
+    assert fizzbuzz(15)[14] == "FizzBuzz", "fifteen is FizzBuzz"
+    assert fizzbuzz(15)[:5] == [1, 2, "Fizz", 4, "Buzz"], "first five"
+    assert len(fizzbuzz(100)) == 100, "length 100"
+tags: [python, loops]

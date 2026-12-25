@@ -1,0 +1,23 @@
+id: coding/slugify-005
+suite: coding
+version: 1.0.0
+difficulty: medium
+description: JavaScript slugify producing lowercase hyphen-separated URL slugs
+prompt:
+  system: "You write correct, simple JavaScript code."
+  user: |
+    Implement the following function in a single ```javascript code block. Output only the code block, with no explanation.
+
+    Define: function slugify(str)
+    It returns a URL slug: convert str to lowercase, trim leading and trailing whitespace, replace each run of whitespace with a single hyphen, and remove every character that is not a lowercase letter, a digit, or a hyphen. For example slugify("Hello World!") returns "hello-world".
+validator:
+  type: code_test
+  language: javascript
+  tests: |
+    const assert = require('assert');
+    assert.strictEqual(slugify("Hello World!"), "hello-world");
+    assert.strictEqual(slugify("  My  First Post  "), "my-first-post");
+    assert.strictEqual(slugify("already-a-slug"), "already-a-slug");
+    assert.strictEqual(slugify("Top 10 Tips and Tricks"), "top-10-tips-and-tricks");
+    assert.strictEqual(slugify(""), "");
+tags: [javascript, strings]

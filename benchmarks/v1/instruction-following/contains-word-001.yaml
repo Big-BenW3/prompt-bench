@@ -1,0 +1,15 @@
+id: instruction-following/contains-word-001
+suite: instruction-following
+version: 1.0.0
+difficulty: easy
+description: Output must include the exact word serendipity
+prompt:
+  system: "You follow writing instructions precisely."
+  user: |
+    Write one short sentence about a lucky discovery while travelling.
+    Your sentence must include the word serendipity exactly as written here, in lowercase.
+    Output only the sentence.
+validator:
+  type: contains
+  expected: serendipity
+tags: [contains, keyword]

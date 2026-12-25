@@ -1,0 +1,31 @@
+id: json-schema/playlist-010
+suite: json-schema
+version: 1.0.0
+difficulty: medium
+description: Extract a playlist as a top-level array of track objects
+prompt:
+  system: "You extract data. Respond with JSON only."
+  user: |
+    Extract the playlist from the following text as a JSON array of track objects, in the order given:
+    {{playlist}}
+fixtures:
+  playlist: |
+    Evening Focus playlist:
+    1. "Glass Orchard" by The Northern Lights -- 214 seconds
+    2. "Paper Boats" by June Calloway -- 187 seconds
+    3. "Slow Meridian" by Kasper Holm -- 243 seconds
+    4. "Ember Line" by The Northern Lights -- 176 seconds
+schema:
+  type: array
+  items:
+    type: object
+    additionalProperties: false
+    properties:
+      title: { type: string }
+      artist: { type: string }
+      duration_seconds: { type: integer }
+    required: [title, artist, duration_seconds]
+validator:
+  type: json_schema
+  strict: true
+tags: [extraction, json, array]

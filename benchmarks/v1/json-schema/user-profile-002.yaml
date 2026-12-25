@@ -1,0 +1,28 @@
+id: json-schema/user-profile-002
+suite: json-schema
+version: 1.0.0
+difficulty: easy
+description: Build a user profile object from a short biography paragraph
+prompt:
+  system: "You extract data. Respond with JSON only."
+  user: |
+    Extract a user profile from the following biography. Use the exact values stated in the text:
+    {{bio}}
+fixtures:
+  bio: |
+    Maria Gonzalez is a 34-year-old data analyst who lives in Valencia, Spain. She has worked in logistics analytics for eight years and mentors junior analysts on weekends. You can reach her at maria.gonzalez@example.com.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    name: { type: string }
+    age: { type: integer }
+    city: { type: string }
+    country: { type: string }
+    occupation: { type: string }
+    email: { type: string }
+  required: [name, age, city, country, occupation, email]
+validator:
+  type: json_schema
+  strict: true
+tags: [extraction, json, profile]

@@ -1,0 +1,16 @@
+id: reasoning-math/ages-007
+suite: reasoning-math
+version: 1.0.0
+difficulty: medium
+description: Age ratio problem asking for a future age, answer 8
+prompt:
+  system: "You solve grade-school math word problems carefully."
+  user: |
+    Solve the following problem. Show brief reasoning, then give the final numeric answer clearly on its own line labelled "Answer:".
+
+    Maya is 9 years old. She is three times as old as her brother Leo. How old will Leo be in 5 years?
+validator:
+  type: numeric_tolerance
+  expected: 8
+  tolerance: 0.01
+tags: [arithmetic, ages]

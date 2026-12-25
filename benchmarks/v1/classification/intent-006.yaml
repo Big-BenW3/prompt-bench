@@ -1,0 +1,16 @@
+id: classification/intent-006
+suite: classification
+version: 1.0.0
+difficulty: easy
+description: Refund intent label for a support message
+prompt:
+  system: "You classify text with exactly one label."
+  user: |
+    Classify the intent of the following customer message as exactly one of: book, refund, track
+    Reply with only the label, nothing else.
+
+    "I would like my money back for the jacket I returned last week, please. It still has not appeared on my card."
+validator:
+  type: exact
+  expected: refund
+tags: [intent, label]

@@ -1,0 +1,15 @@
+id: instruction-following/three-sentences-003
+suite: instruction-following
+version: 1.0.0
+difficulty: medium
+description: Output must be exactly three sentences on a single line, each ending with a period
+prompt:
+  system: "You follow formatting instructions precisely."
+  user: |
+    Describe why regular exercise is beneficial in exactly three sentences.
+    Put all three sentences on a single line, each ending with a period.
+    Do not use question marks or exclamation marks, and do not add a title or introduction.
+validator:
+  type: regex
+  pattern: '^[^.!?]+[.!?][^.!?]+[.!?][^.!?]+[.!?]$'
+tags: [regex, sentence-count]

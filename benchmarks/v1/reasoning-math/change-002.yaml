@@ -1,0 +1,16 @@
+id: reasoning-math/change-002
+suite: reasoning-math
+version: 1.0.0
+difficulty: easy
+description: Change from a purchase - multiplication then subtraction, answer 2 dollars
+prompt:
+  system: "You solve grade-school math word problems carefully."
+  user: |
+    Solve the following problem. Show brief reasoning, then give the final numeric answer clearly on its own line labelled "Answer:".
+
+    A novel costs 12 dollars. Tom buys 4 copies and pays with a 50 dollar bill. How many dollars of change should he receive?
+validator:
+  type: numeric_tolerance
+  expected: 2
+  tolerance: 0.01
+tags: [arithmetic, money]

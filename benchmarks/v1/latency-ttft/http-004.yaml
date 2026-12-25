@@ -1,0 +1,14 @@
+id: latency-ttft/http-004
+suite: latency-ttft
+version: 1.0.0
+difficulty: medium
+description: Explain HTTP in exactly 3 sentences - fixed sentence-count output
+repeats: 3
+prompt:
+  system: "You explain technical concepts clearly and concisely."
+  user: |
+    Explain what HTTP is and how it works in exactly 3 sentences.
+    Output only those 3 sentences.
+validator:
+  type: latency
+tags: [latency, ttft, generation]

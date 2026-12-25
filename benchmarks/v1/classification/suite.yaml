@@ -1,0 +1,4 @@
+id: classification
+title: Classification
+description: Assign exactly one label from a fixed set to a short text.
+metric: exact label accuracy

@@ -1,0 +1,22 @@
+id: extraction/iban-006
+suite: extraction
+version: 1.0.0
+difficulty: medium
+description: Extract the IBAN from payment instructions, spaced groups exactly as written
+prompt:
+  system: "You extract exact values from text."
+  user: |
+    Reply with only the IBAN, exactly as written including its spaces, from the following payment instructions. No other text.
+    {{text}}
+fixtures:
+  text: |
+    Payment instructions for invoice 2026-118:
+    Please pay by bank transfer quoting invoice 2026-118 as the reference.
+    Beneficiary: Keller Werkstatt GmbH
+    IBAN: DE89 3704 0044 0532 0130 00
+    BIC: COBADEHDXXX
+    Amount due must reach us by the 30th of the month.
+validator:
+  type: exact
+  expected: DE89 3704 0044 0532 0130 00
+tags: [iban, payment, exact]

@@ -1,0 +1,14 @@
+id: latency-ttft/blurb-002
+suite: latency-ttft
+version: 1.0.0
+difficulty: easy
+description: Write a roughly 50-word product blurb - medium predictable output
+repeats: 3
+prompt:
+  system: "You write concise marketing copy."
+  user: |
+    Write a product advertisement blurb for a stainless-steel insulated water bottle that keeps drinks cold for 24 hours.
+    Aim for about 50 words. Output only the blurb.
+validator:
+  type: latency
+tags: [latency, ttft, generation]

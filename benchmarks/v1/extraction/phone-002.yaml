@@ -1,0 +1,21 @@
+id: extraction/phone-002
+suite: extraction
+version: 1.0.0
+difficulty: easy
+description: Extract the main office phone number from a signature block that also lists a mobile
+prompt:
+  system: "You extract exact values from text."
+  user: |
+    Reply with only the office phone number (the number labelled Office), exactly as written, from the following signature. No other text.
+    {{text}}
+fixtures:
+  text: |
+    Kind regards,
+    Tomas Berg
+    Facilities Manager, Harbour Logistics
+    Office +46 31 555 0142
+    Mobile: +46 70 555 0187 (Mon-Fri)
+validator:
+  type: exact
+  expected: +46 31 555 0142
+tags: [phone, exact]

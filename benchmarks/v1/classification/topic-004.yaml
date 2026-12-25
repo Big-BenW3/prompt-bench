@@ -1,0 +1,16 @@
+id: classification/topic-004
+suite: classification
+version: 1.0.0
+difficulty: easy
+description: Technology topic label for a software release headline
+prompt:
+  system: "You classify text with exactly one label."
+  user: |
+    Classify the topic of the following headline as exactly one of: sports, politics, technology
+    Reply with only the label, nothing else.
+
+    "New smartphone chip promised to double battery life while shrinking device size by a third, manufacturer says"
+validator:
+  type: exact
+  expected: technology
+tags: [topic, label]

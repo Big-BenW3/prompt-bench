@@ -1,0 +1,23 @@
+id: coding/word-count-001
+suite: coding
+version: 1.0.0
+difficulty: easy
+description: Python word_count splitting on whitespace, ignoring empty strings and runs of spaces
+prompt:
+  system: "You write correct, simple Python code."
+  user: |
+    Implement the following function in a single ```python code block. Output only the code block, with no explanation.
+
+    Define: word_count(text) -> int
+    It returns the number of whitespace-separated words in the string text. Empty or whitespace-only input returns 0. Runs of spaces, tabs, or newlines between words count as one separator, and leading or trailing whitespace is ignored.
+validator:
+  type: code_test
+  language: python
+  tests: |
+    assert word_count("hello world") == 2, "two words"
+    assert word_count("one") == 1, "single word"
+    assert word_count("") == 0, "empty string"
+    assert word_count("   ") == 0, "whitespace only"
+    assert word_count("  hello   brave   new world  ") == 4, "extra spaces"
+    assert word_count("a\tb\nc") == 3, "tabs and newlines"
+tags: [python, strings]

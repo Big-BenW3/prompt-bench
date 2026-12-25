@@ -1,0 +1,24 @@
+id: long-context/archivist-002
+suite: long-context
+version: 1.0.0
+difficulty: medium
+description: Needle fact (archivist name) placed in the middle of a local history society newsletter
+prompt:
+  system: "You answer questions about a document using only information in the document."
+  user: |
+    Read the document below. Then reply with only the full name of the person who catalogued the parish registers donated to the society. No other text.
+
+    {{document}}
+fixtures:
+  document: |
+    The Ashcombe Local History Society newsletter opens this season with a reminder that subscriptions are now due. Members are asked to renew before the annual general meeting so that the treasurer can close the accounts without chasing late payments through the spring. The meeting itself will be held in the reading room as usual, with the customary reports from the chair, the treasurer, and the programme secretary, followed by the election of committee members. Nominations for the committee must reach the secretary in writing at least a week beforehand, and anyone willing to help with the monthly tea rota is especially welcome, since several long-serving helpers have recently moved away from the village.
+
+    Our winter programme continues with talks on the old railway line, on medieval field names around the parish, and on the photographs taken during the great storm many years ago. The society coach trip this year will visit the county archive and a restored watermill, returning in time for an early supper. Places are limited, so members are urged to book through the programme secretary rather than simply turning up on the morning, however fine the weather looks.
+
+    Behind the scenes, a great deal of quiet work keeps the society's collections in order. Donated parish registers, school logbooks, and bundles of shop receipts arrive throughout the year and must be sorted, dried, listed, and stored in acid-free boxes before they can be used by researchers. This painstaking cataloguing work was carried out by Eleanor Vance, whose meticulous handwriting appears on the index cards for the registers, the vestry minutes, and the tithe apportionment. New volunteers are always welcome to help with listing sessions on Thursday afternoons, and training is provided in pencil handling and in the correct way to describe fragile documents without causing further damage to their bindings.
+
+    Looking ahead, the society plans a small exhibition for the flower festival, displaying maps, trade tokens, and photographs of the village in earlier decades. Loans of suitable objects are welcome, provided that owners complete a loan form and accept that displays are insured only up to the values declared. The research room will open on Saturday mornings during the summer, staffed by rota, and any member with a spare morning is asked to offer their name to the archivist. As ever, the society thanks its members for their patience, their donations, and their unfailing enthusiasm for unravelling the everyday stories of the parish.
+validator:
+  type: exact
+  expected: Eleanor Vance
+tags: [needle, middle, retrieval]

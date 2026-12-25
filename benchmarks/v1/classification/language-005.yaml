@@ -1,0 +1,16 @@
+id: classification/language-005
+suite: classification
+version: 1.0.0
+difficulty: easy
+description: Language identification code for a French sentence
+prompt:
+  system: "You classify text with exactly one code."
+  user: |
+    Identify the language of the following sentence and reply with only its two-letter code, chosen from: en, fr, de, es, nl
+    Nothing else.
+
+    "Le train arrive demain matin et les billets sont deja reserves pour tout le monde."
+validator:
+  type: exact
+  expected: fr
+tags: [language, label]

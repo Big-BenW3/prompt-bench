@@ -1,0 +1,40 @@
+id: json-schema/recipe-008
+suite: json-schema
+version: 1.0.0
+difficulty: hard
+description: Extract a recipe with nested ingredient objects and a steps array
+prompt:
+  system: "You extract data. Respond with JSON only."
+  user: |
+    Extract a recipe from the following text. For each ingredient give name, amount (number), and unit exactly as stated:
+    {{recipe}}
+fixtures:
+  recipe: |
+    Tomato Basil Pasta (serves 4, prep time 25 minutes)
+    Ingredients: 400 grams spaghetti; 3 tablespoons olive oil; 2 cloves garlic, minced; 800 grams canned chopped tomatoes; 1 teaspoon sea salt; 10 basil leaves, torn.
+    Method: Boil salted water and cook the spaghetti until al dente; drain and reserve a cup of pasta water. Warm the olive oil, soften the garlic for one minute, add the tomatoes and salt, and simmer for twelve minutes. Toss the pasta through the sauce with the basil, loosening with pasta water as needed, and serve immediately.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    title: { type: string }
+    servings: { type: integer }
+    prep_time_minutes: { type: integer }
+    ingredients:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          name: { type: string }
+          amount: { type: number }
+          unit: { type: string }
+        required: [name, amount, unit]
+    steps:
+      type: array
+      items: { type: string }
+  required: [title, servings, prep_time_minutes, ingredients, steps]
+validator:
+  type: json_schema
+  strict: true
+tags: [extraction, json, nested]

@@ -1,0 +1,33 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      # Persist run history across restarts (SQLite file on a named volume)
+      PROMPT_BENCH_DB: /data/app.db
+      # Coding cases run model code — Docker-in-Docker is NOT mounted by
+      # default; sandbox falls back to subprocess mode (see README).
+      SANDBOX_MODE: subprocess
+    volumes:
+      - prompt-bench-data:/data
+    restart: unless-stopped
+
+  # Optional: local models with zero API keys.
+  #   docker compose --profile ollama up
+  ollama:
+    image: ollama/ollama
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  prompt-bench-data:
+  ollama-data:

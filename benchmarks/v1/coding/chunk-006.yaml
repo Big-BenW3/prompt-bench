@@ -1,0 +1,23 @@
+id: coding/chunk-006
+suite: coding
+version: 1.0.0
+difficulty: easy
+description: JavaScript chunk splitting an array into fixed-size subarrays
+prompt:
+  system: "You write correct, simple JavaScript code."
+  user: |
+    Implement the following function in a single ```javascript code block. Output only the code block, with no explanation.
+
+    Define: function chunk(arr, size)
+    It returns a new array of subarrays, each containing at most size consecutive elements of arr, in order. The last subarray may be shorter. chunk([], size) returns []. Assume size is a positive integer.
+validator:
+  type: code_test
+  language: javascript
+  tests: |
+    const assert = require('assert');
+    assert.deepStrictEqual(chunk([1, 2, 3, 4, 5], 2), [[1, 2], [3, 4], [5]]);
+    assert.deepStrictEqual(chunk([1, 2, 3, 4], 2), [[1, 2], [3, 4]]);
+    assert.deepStrictEqual(chunk([], 3), []);
+    assert.deepStrictEqual(chunk([1, 2], 5), [[1, 2]]);
+    assert.deepStrictEqual(chunk(["a", "b", "c"], 1), [["a"], ["b"], ["c"]]);
+tags: [javascript, arrays]

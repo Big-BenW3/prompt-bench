@@ -1,0 +1,16 @@
+id: classification/sentiment-positive-001
+suite: classification
+version: 1.0.0
+difficulty: easy
+description: Positive sentiment label for an enthusiastic product review
+prompt:
+  system: "You classify text with exactly one label."
+  user: |
+    Classify the sentiment of the following review as exactly one of: positive, negative, neutral
+    Reply with only the label, nothing else.
+
+    "Absolutely love this kettle - it boils fast, looks beautiful on the counter, and the customer service team even sent a spare filter for free. Highly recommend!"
+validator:
+  type: exact
+  expected: positive
+tags: [sentiment, label]

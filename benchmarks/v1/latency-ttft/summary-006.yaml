@@ -1,0 +1,19 @@
+id: latency-ttft/summary-006
+suite: latency-ttft
+version: 1.0.0
+difficulty: medium
+description: Summarize a fixture paragraph in about 200 words - longest latency prompt
+repeats: 3
+prompt:
+  system: "You summarize articles faithfully and concisely."
+  user: |
+    Summarize the following article in about 200 words. Capture the main events, the reasons given by officials, and the likely consequences described.
+    Output only the summary.
+
+    {{article}}
+fixtures:
+  article: |
+    The city council voted on Tuesday to approve a major renovation of the central library, ending nearly two years of debate over the future of the ageing building. The renovation, budgeted at forty-eight million dollars over three years, will add a children's wing, a media laboratory, and twice as much seating for readers. Officials said the rooftop will be rebuilt with a garden terrace, and the reading rooms will keep their original windows and oak shelving so that the building retains its character. Supporters argued that library visits have doubled in a decade and that the current building is overcrowded every weekend, with students often turned away from study rooms. Critics raised concerns about cost overruns and asked for a cap on the budget, which the council accepted in an amendment limiting contingency spending. The mayor said construction would begin in the spring, most collections would move to a temporary site across the street, and the library would remain open throughout the work in phases. Librarians welcomed the vote and said digital services would expand during the renovation. Local businesses expressed hope that the busier library would bring more visitors to the surrounding streets, while residents asked that evening hours be protected once the new wings open. The council also approved funding for additional staff training and for preserving the archive of local newspapers, some of which date back more than a century and have only recently been digitized.
+validator:
+  type: latency
+tags: [latency, ttft, summarization]
