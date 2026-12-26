@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
     "build": "npm run build -w harness && npm run build -w sandbox && next build",
+    "build:web": "npm run build -w harness && npm run build -w sandbox && next build",
     "start": "next start -H 127.0.0.1",
     "typecheck": "next typecheck || tsc --noEmit"
   },
