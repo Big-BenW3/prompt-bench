@@ -23,12 +23,12 @@ accent. Dark surfaces survive only where they earn it — code/output blocks.
 
 ## Typography (max 2 families + mono)
 
-- **Display:** Space Grotesk 500/600/700 — page titles, stat numbers (`font-display`)
-- **Body:** IBM Plex Sans 400/500/600 — UI copy (`font-sans`, `leading-relaxed`)
-- **Mono:** IBM Plex Mono 400/500/600 — model ids, case ids, metrics (`tabular-nums`)
+- **Display:** native system sans, semibold — page titles, stat numbers (`font-display`)
+- **Body:** native system sans — UI copy (`font-sans`, `leading-relaxed`)
+- **Mono:** native ui-monospace stack — model ids, case ids, metrics (`tabular-nums`)
 
-Loaded via `next/font/google` in `app/layout.tsx` as CSS variables, mapped in
-`tailwind.config.js`. Google Fonts are fetched at build time (Docker/CI need network once).
+Native stacks only for now (in `tailwind.config.js`) — zero build-time font downloads,
+so Vercel/CI builds never depend on Google Fonts availability.
 
 ## Layout rules
 
