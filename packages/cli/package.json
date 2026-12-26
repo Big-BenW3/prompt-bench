@@ -6,7 +6,7 @@
   "bin": { "promptbench": "./dist/index.js" },
   "main": "dist/index.js",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -b tsconfig.json --force",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": { "harness": "*", "sandbox": "*" },
