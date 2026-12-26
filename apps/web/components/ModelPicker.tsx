@@ -38,19 +38,19 @@ function ProviderCard({
   return (
     <Card className="p-3">
       <div className="mb-2 flex items-center justify-between">
-        <span className="font-mono text-sm font-semibold text-zinc-100">{provider.id}</span>
+        <span className="font-mono text-sm font-semibold text-zinc-900">{provider.id}</span>
         <Badge tone="emerald">configured</Badge>
       </div>
       <div className="space-y-1.5">
         {provider.models.map((m) => {
           const key = targetKey(provider.id, m);
           return (
-            <label key={m} className="flex cursor-pointer items-center gap-2 text-sm text-zinc-200">
+            <label key={m} className="flex cursor-pointer items-center gap-2 text-sm text-zinc-800">
               <input
                 type="checkbox"
                 checked={selected.has(key)}
                 onChange={() => onToggle(provider.id, m)}
-                className="h-4 w-4 accent-emerald-500"
+                className="h-4 w-4 accent-violet-600"
               />
               <span className="truncate font-mono text-xs">{m}</span>
             </label>
@@ -82,7 +82,7 @@ export default function ModelPicker({
   const unavailable = providers.filter((p) => !isEnabled(p));
 
   if (providers.length === 0) {
-    return <p className="text-sm text-zinc-500">No providers registered.</p>;
+    return <p className="text-sm text-zinc-9000">No providers registered.</p>;
   }
 
   return (
@@ -93,28 +93,28 @@ export default function ModelPicker({
       {unavailable.length > 0 && (
         <Card className="border-dashed p-3">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs text-zinc-500">
-              <span className="font-medium text-zinc-400">
+            <p className="text-xs text-zinc-9000">
+              <span className="font-medium text-zinc-500">
                 {unavailable.length} provider{unavailable.length === 1 ? "" : "s"} not configured
               </span>{" "}
-              — add keys in <code className="font-mono text-zinc-400">.env</code> to enable
+              — add keys in <code className="font-mono text-zinc-500">.env</code> to enable
             </p>
             <button
               type="button"
               onClick={() => setShowUnavailable((v) => !v)}
               aria-expanded={showUnavailable}
-              className="shrink-0 rounded border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-300 transition hover:border-zinc-500 hover:text-zinc-100"
+              className="shrink-0 rounded border border-zinc-200 px-2 py-0.5 text-[11px] text-zinc-700 transition hover:border-zinc-500 hover:text-zinc-900"
             >
               {showUnavailable ? "Hide" : "Show"}
             </button>
           </div>
           {showUnavailable && (
-            <ul className="mt-3 space-y-2 border-t border-zinc-800 pt-3">
+            <ul className="mt-3 space-y-2 border-t border-zinc-200 pt-3">
               {unavailable.map((p) => {
                 const hint = envHintFor(p.id);
                 return (
                   <li key={p.id} className="flex items-baseline justify-between gap-2 text-xs">
-                    <span className="font-mono text-zinc-400">{p.id}</span>
+                    <span className="font-mono text-zinc-500">{p.id}</span>
                     {hint && <span className="font-mono text-[11px] text-zinc-600">needs {hint}</span>}
                   </li>
                 );

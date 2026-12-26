@@ -49,11 +49,11 @@ export default function Shell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-[100dvh] flex-col">
-      <header className="sticky top-0 z-40 border-b border-zinc-800 bg-[#0a0a0b]/90 backdrop-blur">
+    <div className="dot-grid flex min-h-[100dvh] flex-col bg-zinc-50">
+      <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5 font-display text-base font-semibold tracking-tight text-zinc-50">
-            <Logo size={26} />
+          <Link href="/" className="flex items-center gap-2.5 font-display text-base font-semibold tracking-tight text-zinc-900">
+            <Logo size={26} variant="dark" />
             <span>prompt<span className="text-emerald-400">-</span>bench</span>
             <span className="ml-1 hidden text-xs font-normal text-zinc-500 sm:inline">local LLM benchmarks</span>
           </Link>
@@ -62,7 +62,7 @@ export default function Shell({ children }: { children: ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-md px-3 py-1.5 text-zinc-400 transition hover:bg-zinc-800/70 hover:text-zinc-100"
+                className="rounded-lg px-3 py-1.5 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900"
               >
                 {item.label}
               </Link>
@@ -70,8 +70,8 @@ export default function Shell({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">{children}</main>
-      <footer className="border-t border-zinc-800">
+      <main className="page-enter mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">{children}</main>
+      <footer className="border-t border-zinc-200 bg-white">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-zinc-500 sm:px-6">
           <span>prompt-bench · runs locally — keys never leave this machine</span>
           <span className="font-mono">localhost only · no telemetry</span>

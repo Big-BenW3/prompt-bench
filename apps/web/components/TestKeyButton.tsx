@@ -25,22 +25,15 @@ export default function TestKeyButton({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ provider: providerId, model }),
       });
-      const data = (await res.json().catch(() => null)) as {
-        ok?: boolean;
-        message?: string;
-        error?: string;
-      } | null;
-      const message = data?.message ?? data?.error ?? `HTTP ${res.status}`;
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; message?: string; error?: string } | null;
+      const message = data?.message ?? data?.error ?? "HTTP " + res.status;
       if (res.ok && data?.ok !== false) {
         setState({ kind: "ok", message });
       } else {
         setState({ kind: "fail", message });
       }
     } catch (err) {
-      setState({
-        kind: "fail",
-        message: err instanceof Error ? err.message : String(err),
-      });
+      setState({ kind: "fail", message: err instanceof Error ? err.message : String(err) });
     }
   }
 
@@ -50,16 +43,12 @@ export default function TestKeyButton({
         type="button"
         onClick={run}
         disabled={state.kind === "testing"}
-        className="rounded-md border border-zinc-700 bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-200 transition hover:border-emerald-500/60 hover:text-emerald-300 disabled:opacity-50"
+        className="press rounded-lg border border-zinc-200 bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-800 transition duration-150 hover:border-violet-400 hover:text-violet-600 disabled:opacity-50"
       >
-        {state.kind === "testing" ? "Testing…" : "Test"}
+        {state.kind === "testing" ? "Testing\u2026" : "Test"}
       </button>
-      {state.kind === "ok" && (
-        <span className="font-mono text-xs text-emerald-300">✓ {state.message}</span>
-      )}
-      {state.kind === "fail" && (
-        <span className="font-mono text-xs text-red-300">✗ {state.message}</span>
-      )}
+      {state.kind === "ok" && <span className="font-mono text-xs text-emerald-600">{"\u2713"} {state.message}</span>}
+      {state.kind === "fail" && <span className="font-mono text-xs text-red-600">{"\u2717"} {state.message}</span>}
     </span>
   );
 }

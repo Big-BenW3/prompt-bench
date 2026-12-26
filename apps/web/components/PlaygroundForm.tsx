@@ -88,7 +88,7 @@ export default function PlaygroundForm({ providers }: { providers: ProviderStatu
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="space-y-4">
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium tracking-wide text-zinc-400 uppercase">
+            <span className="mb-1.5 block text-xs font-medium tracking-wide text-zinc-500 uppercase">
               System prompt <span className="normal-case text-zinc-600">(optional)</span>
             </span>
             <textarea
@@ -96,11 +96,11 @@ export default function PlaygroundForm({ providers }: { providers: ProviderStatu
               onChange={(e) => setSystem(e.target.value)}
               rows={3}
               placeholder="You are a concise, precise assistant…"
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-2 font-mono text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500/60 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 font-mono text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-violet-400 focus:outline-none"
             />
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium tracking-wide text-zinc-400 uppercase">
+            <span className="mb-1.5 block text-xs font-medium tracking-wide text-zinc-500 uppercase">
               User prompt
             </span>
             <textarea
@@ -108,13 +108,13 @@ export default function PlaygroundForm({ providers }: { providers: ProviderStatu
               onChange={(e) => setUser(e.target.value)}
               rows={6}
               placeholder="Ask the models anything…"
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-2 font-mono text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500/60 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 font-mono text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-violet-400 focus:outline-none"
             />
           </label>
           <label className="block">
-            <span className="mb-1.5 flex items-center justify-between text-xs font-medium tracking-wide text-zinc-400 uppercase">
+            <span className="mb-1.5 flex items-center justify-between text-xs font-medium tracking-wide text-zinc-500 uppercase">
               Temperature
-              <span className="font-mono text-zinc-200 normal-case tabular-nums">
+              <span className="font-mono text-zinc-800 normal-case tabular-nums">
                 {temperature.toFixed(1)}
               </span>
             </span>
@@ -125,11 +125,11 @@ export default function PlaygroundForm({ providers }: { providers: ProviderStatu
               step={0.1}
               value={temperature}
               onChange={(e) => setTemperature(Number(e.target.value))}
-              className="w-full accent-emerald-500"
+              className="w-full accent-violet-600"
             />
           </label>
           {error && (
-            <p className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+            <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-200">
               {error}
             </p>
           )}
@@ -137,25 +137,25 @@ export default function PlaygroundForm({ providers }: { providers: ProviderStatu
             type="button"
             onClick={submit}
             disabled={submitting || selectedCount === 0}
-            className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-40"
+            className="press rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {submitting ? "Running…" : `Run on ${selectedCount} model${selectedCount === 1 ? "" : "s"}`}
           </button>
         </div>
 
         <aside>
-          <h2 className="mb-3 text-sm font-medium tracking-wide text-zinc-400 uppercase">Models</h2>
+          <h2 className="mb-3 text-sm font-medium tracking-wide text-zinc-500 uppercase">Models</h2>
           <ModelPicker providers={providers} selected={selectedTargets} onToggle={toggleTarget} />        </aside>
       </div>
 
       {results.length > 0 && (
         <section className="mt-10">
           <div className="mb-3 flex flex-wrap items-center gap-3">
-            <h2 className="text-sm font-medium tracking-wide text-zinc-400 uppercase">Results</h2>
+            <h2 className="text-sm font-medium tracking-wide text-zinc-500 uppercase">Results</h2>
             {run && (
               <Link
                 href={`/runs/${encodeURIComponent(run.id)}`}
-                className="text-xs text-emerald-300 hover:underline"
+                className="text-xs text-violet-600 hover:underline"
               >
                 Open saved run →
               </Link>
@@ -165,7 +165,7 @@ export default function PlaygroundForm({ providers }: { providers: ProviderStatu
             {results.map((r) => (
               <Card key={`${r.provider}::${r.model}::${r.repeat}`} className="p-4">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs text-zinc-200">
+                  <span className="font-mono text-xs text-zinc-800">
                     {r.provider}/{r.model}
                   </span>
                   {passBadge(r.pass, r.score)}
@@ -174,7 +174,7 @@ export default function PlaygroundForm({ providers }: { providers: ProviderStatu
                 <pre className="mb-3 max-h-72 overflow-auto rounded-md bg-zinc-950 p-3 font-mono text-xs whitespace-pre-wrap text-zinc-200">
                   {r.output || "(empty output)"}
                 </pre>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-400 tabular-nums">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500 tabular-nums">
                   <span>TTFT {fmtMs(r.ttftMs)}</span>
                   <span>total {fmtMs(r.totalMs)}</span>
                   <span>
@@ -183,7 +183,7 @@ export default function PlaygroundForm({ providers }: { providers: ProviderStatu
                   <span>{fmtUsd(r.costUsd)}</span>
                 </div>
                 {r.details?.length > 0 && (
-                  <ul className="mt-2 list-inside list-disc font-mono text-[11px] text-zinc-500">
+                  <ul className="mt-2 list-inside list-disc font-mono text-[11px] text-zinc-9000">
                     {r.details.map((d, i) => (
                       <li key={i}>{d}</li>
                     ))}

@@ -113,42 +113,42 @@ export default function RunBuilder({
       {/* Cases */}
       <section>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-medium tracking-wide text-zinc-400 uppercase">
+          <h2 className="text-sm font-medium tracking-wide text-zinc-500 uppercase">
             Cases ({selectedCases.size}/{cases.length} selected)
           </h2>
           <div className="flex gap-2 text-xs">
             <button
               type="button"
-              className="rounded border border-zinc-700 px-2 py-1 text-zinc-300 hover:border-emerald-500/60 hover:text-emerald-300"
+              className="rounded border border-zinc-200 px-2 py-1 text-zinc-700 hover:border-violet-400 hover:text-violet-600"
               onClick={() => setSelectedCases(new Set(cases.map((c) => c.id)))}
             >
               Select all
             </button>
             <button
               type="button"
-              className="rounded border border-zinc-700 px-2 py-1 text-zinc-300 hover:border-zinc-500"
+              className="rounded border border-zinc-200 px-2 py-1 text-zinc-700 hover:border-zinc-500"
               onClick={() => setSelectedCases(new Set())}
             >
               Clear
             </button>
           </div>
         </div>
-        <Card className="divide-y divide-zinc-800">
+        <Card className="divide-y divide-zinc-100">
           {cases.map((c) => (
             <label
               key={c.id}
-              className="flex cursor-pointer items-start gap-3 px-4 py-3 text-sm hover:bg-zinc-900/80"
+              className="flex cursor-pointer items-start gap-3 px-4 py-3 text-sm hover:bg-zinc-50"
             >
               <input
                 type="checkbox"
                 checked={selectedCases.has(c.id)}
                 onChange={() => toggleCase(c.id)}
-                className="mt-0.5 h-4 w-4 accent-emerald-500"
+                className="mt-0.5 h-4 w-4 accent-violet-600"
               />
               <span className="min-w-0 flex-1">
-                <span className="block font-mono text-zinc-100">{c.id}</span>
+                <span className="block font-mono text-zinc-900">{c.id}</span>
                 {c.description && (
-                  <span className="block truncate text-xs text-zinc-400">{c.description}</span>
+                  <span className="block truncate text-xs text-zinc-500">{c.description}</span>
                 )}
               </span>
               <span className="flex shrink-0 gap-1.5">
@@ -160,7 +160,7 @@ export default function RunBuilder({
             </label>
           ))}
           {cases.length === 0 && (
-            <p className="px-4 py-6 text-sm text-zinc-500">This suite has no cases.</p>
+            <p className="px-4 py-6 text-sm text-zinc-9000">This suite has no cases.</p>
           )}
         </Card>
       </section>
@@ -168,18 +168,18 @@ export default function RunBuilder({
       {/* Models + run options */}
       <aside className="space-y-6">
         <section>
-          <h2 className="mb-3 text-sm font-medium tracking-wide text-zinc-400 uppercase">Models</h2>
+          <h2 className="mb-3 text-sm font-medium tracking-wide text-zinc-500 uppercase">Models</h2>
           <ModelPicker providers={providers} selected={selectedTargets} onToggle={toggleTarget} />        </section>
 
         <section>
-          <h2 className="mb-3 text-sm font-medium tracking-wide text-zinc-400 uppercase">Run</h2>
+          <h2 className="mb-3 text-sm font-medium tracking-wide text-zinc-500 uppercase">Run</h2>
           <Card className="space-y-4 p-4">
-            <label className="block text-xs text-zinc-400">
+            <label className="block text-xs text-zinc-500">
               Repeats
               <select
                 value={repeats}
                 onChange={(e) => setRepeats(Number(e.target.value))}
-                className="mt-1 w-full rounded-md border border-zinc-700 bg-zinc-800 px-2 py-1.5 text-sm text-zinc-100"
+                className="mt-1 w-full rounded-lg border border-zinc-200 bg-zinc-100 px-2 py-1.5 text-sm text-zinc-900"
               >
                 {[1, 2, 3, 5].map((n) => (
                   <option key={n} value={n}>
@@ -188,22 +188,22 @@ export default function RunBuilder({
                 ))}
               </select>
             </label>
-            <label className="block text-xs text-zinc-400">
+            <label className="block text-xs text-zinc-500">
               Label (optional)
               <input
                 value={label}
                 onChange={(e) => setLabel(e.target.value)}
                 placeholder={suiteId}
-                className="mt-1 w-full rounded-md border border-zinc-700 bg-zinc-800 px-2 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-600"
+                className="mt-1 w-full rounded-lg border border-zinc-200 bg-zinc-100 px-2 py-1.5 text-sm text-zinc-900 placeholder:text-zinc-400"
               />
             </label>
-            <p className="text-xs text-zinc-500">
-              <span className="tabular-nums text-zinc-300">{executions}</span> executions ·{" "}
+            <p className="text-xs text-zinc-9000">
+              <span className="tabular-nums text-zinc-700">{executions}</span> executions ·{" "}
               {selectedCases.size} cases × {selectedTargets.size} models
               {hasRepeatOverrides ? " · per-case repeats where set" : " × " + repeats + " repeats"}
             </p>
             {error && (
-              <p className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+              <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-600">
                 {error}
               </p>
             )}
@@ -211,7 +211,7 @@ export default function RunBuilder({
               type="button"
               onClick={submit}
               disabled={submitting || selectedCases.size === 0 || selectedTargets.size === 0}
-              className="w-full rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-40"
+              className="press w-full rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {submitting ? "Starting…" : "Run benchmark"}
             </button>

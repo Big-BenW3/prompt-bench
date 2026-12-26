@@ -35,22 +35,6 @@ Landing — dotted constellation hero, straight into the bench:
 
 ![prompt-bench landing](screenshots/00-landing.png)
 
-Dashboard — provider status, suite bank, and run history at a glance:
-
-![prompt-bench dashboard](screenshots/01-dashboard.png)
-
-Suite run builder — pick cases and models; unconfigured providers stay collapsed:
-
-![Run builder](screenshots/02-suite-run-builder.png)
-
-Live results — streamed matrix, grouped failures, per-model pass rates:
-
-![Run results](screenshots/03-run-results.png)
-
-Playground — one prompt, many models, side by side:
-
-![Playground](screenshots/04-playground.png)
-## Usage
 
 1. **Add keys** — edit `.env` with any of: OpenAI, Anthropic, Google, OpenRouter, Groq,
    Mistral, xAI, DeepSeek. Providers without a key are simply hidden. Hit **Test** on the

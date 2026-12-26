@@ -8,7 +8,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <div className={`rounded-lg border border-zinc-800 bg-zinc-900/60 ${className}`}>
+    <div className={`rounded-[14px] border border-zinc-200 bg-white shadow-[0_10px_30px_-14px_rgba(17,17,19,0.12)] ${className}`}>
       {children}
     </div>
   );
@@ -17,10 +17,10 @@ export function Card({
 type BadgeTone = "emerald" | "red" | "zinc" | "amber";
 
 const TONES: Record<BadgeTone, string> = {
-  emerald: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
-  red: "border-red-500/40 bg-red-500/10 text-red-300",
-  zinc: "border-zinc-700 bg-zinc-800/80 text-zinc-300",
-  amber: "border-amber-500/40 bg-amber-500/10 text-amber-300",
+  emerald: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  red: "border-red-200 bg-red-50 text-red-600",
+  zinc: "border-zinc-200 bg-zinc-100 text-zinc-600",
+  amber: "border-amber-200 bg-amber-50 text-amber-700",
 };
 
 export function Badge({
@@ -93,8 +93,8 @@ export function PageHeader({
   return (
     <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
       <div>
-        <h1 className="font-display text-2xl font-semibold tracking-tight text-zinc-50">{title}</h1>
-        {subtitle && <p className="mt-1 max-w-2xl text-sm text-zinc-400">{subtitle}</p>}
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-zinc-900">{title}</h1>
+        {subtitle && <p className="mt-1 max-w-2xl text-sm text-zinc-500">{subtitle}</p>}
       </div>
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
     </div>

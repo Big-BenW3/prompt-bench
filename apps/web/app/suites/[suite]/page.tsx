@@ -14,11 +14,11 @@ export default async function SuitePage({ params }: { params: { suite: string } 
     return (
       <div>
         <PageHeader title={`Suite not found: ${params.suite}`} />
-        <Card className="p-4 text-sm text-zinc-400">
+        <Card className="p-4 text-sm text-zinc-500">
           No suite with that id was loaded. Check{" "}
-          <code className="font-mono text-zinc-200">BENCHMARKS_DIR</code> or restart the dev
+          <code className="font-mono text-zinc-800">BENCHMARKS_DIR</code> or restart the dev
           server from the repo root.{" "}
-          <Link href="/" className="text-emerald-300 hover:underline">
+          <Link href="/" className="text-violet-600 hover:underline">
             Back to dashboard
           </Link>
         </Card>
@@ -32,7 +32,7 @@ export default async function SuitePage({ params }: { params: { suite: string } 
         <Badge tone="emerald">{suite.metric}</Badge>
         <Badge className="tabular-nums">{suite.cases.length} cases</Badge>
       </PageHeader>
-      <p className="mb-6 -mt-3 font-mono text-xs text-zinc-500">
+      <p className="mb-6 -mt-3 font-mono text-xs text-zinc-9000">
         suite: {suite.id}
       </p>
       <RunBuilder
