@@ -135,6 +135,19 @@ export default function RunLive({
 
   const failures = results.filter((r) => !r.pass || r.error);
 
+  const failureGroups = useMemo(() => {
+    const groups = new Map<string, { provider: string; model: string; signature: string; items: CaseResult[] }>();
+    for (const r of failures) {
+      const signature = r.error ?? r.details?.[0] ?? "validator failed";
+      const key = r.provider + "::" + r.model + "::" + signature;
+      let g = groups.get(key);
+      if (!g) { g = { provider: r.provider, model: r.model, signature, items: [] }; groups.set(key, g); }
+      g.items.push(r);
+    }
+    return [...groups.values()].sort((a, b) => b.items.length - a.items.length);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [results]);
+
   const exportHref = (format: string) =>
     `/api/runs/${encodeURIComponent(runId)}/export?format=${format}`;
 
@@ -267,39 +280,41 @@ export default function RunLive({
         </Card>
       ) : null}
 
-      {/* Failures */}
-      {failures.length > 0 && (
+      {/* Failures - grouped by model + cause so identical errors collapse into one row */}
+      {failureGroups.length > 0 && (
         <section className="mt-8">
           <h2 className="mb-3 text-sm font-medium tracking-wide text-zinc-400 uppercase">
-            Failures ({failures.length})
+            Failures ({failures.length} in {failureGroups.length} group{failureGroups.length === 1 ? "" : "s"})
           </h2>
-          <div className="space-y-2">
-            {failures.map((r) => (
-              <Card key={resultKey(r)} className="overflow-hidden">
-                <details>
+          <div className="space-y-3">
+            {failureGroups.map((g) => (
+              <Card key={g.provider + "::" + g.model + "::" + g.signature} className="overflow-hidden">
+                <details open={failureGroups.length <= 2 && g.items.length <= 6}>
                   <summary className="flex cursor-pointer flex-wrap items-center gap-2 px-4 py-3 text-sm hover:bg-zinc-900/70">
-                    <span className="font-mono text-zinc-100">{r.caseId}</span>
-                    <span className="font-mono text-xs text-zinc-500">
-                      {r.provider}/{r.model}
-                      {r.repeat > 1 ? ` #${r.repeat}` : ""}
-                    </span>
-                    {passBadge(r.pass, r.score)}
-                    {r.error && <Badge tone="red">{r.error}</Badge>}
+                    <span className="font-mono text-zinc-100">{g.provider}/{g.model}</span>
+                    <Badge tone="red">{g.items.length} failing</Badge>
+                    <span className="min-w-0 flex-1 truncate font-mono text-xs text-zinc-400">{g.signature}</span>
                   </summary>
-                  <div className="space-y-3 border-t border-zinc-800 px-4 py-3">
-                    {r.details?.length > 0 && (
-                      <ul className="list-inside list-disc font-mono text-xs text-zinc-300">
-                        {r.details.map((d, i) => (
-                          <li key={i}>{d}</li>
-                        ))}
-                      </ul>
-                    )}
-                    <div>
-                      <p className="mb-1 text-xs tracking-wide text-zinc-500 uppercase">Output</p>
-                      <pre className="max-h-64 overflow-auto rounded-md bg-zinc-950 p-3 font-mono text-xs whitespace-pre-wrap text-zinc-200">
-                        {r.output || "(empty output)"}
-                      </pre>
-                    </div>
+                  <div className="divide-y divide-zinc-800 border-t border-zinc-800">
+                    {g.items.map((r) => (
+                      <div key={resultKey(r)} className="space-y-2 px-4 py-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-xs text-zinc-100">{r.caseId}{r.repeat > 1 ? " #" + r.repeat : ""}</span>
+                          {passBadge(r.pass, r.score)}
+                        </div>
+                        {!r.error && r.details?.length > 0 && (
+                          <ul className="list-inside list-disc font-mono text-xs text-zinc-300">
+                            {r.details.map((d, i) => (<li key={i}>{d}</li>))}
+                          </ul>
+                        )}
+                        {r.output && (
+                          <details>
+                            <summary className="cursor-pointer text-xs text-zinc-500 hover:text-zinc-300">Output</summary>
+                            <pre className="mt-2 max-h-64 overflow-auto rounded-md bg-zinc-950 p-3 font-mono text-xs whitespace-pre-wrap text-zinc-200">{r.output}</pre>
+                          </details>
+                        )}
+                      </div>
+                    ))}
                   </div>
                 </details>
               </Card>
@@ -307,7 +322,6 @@ export default function RunLive({
           </div>
         </section>
       )}
-
       {/* Per-model summary when finished */}
       {status === "done" && summary?.byModel?.length ? (
         <section className="mt-8">
@@ -332,7 +346,7 @@ export default function RunLive({
                     <td className="px-4 py-2.5 font-mono text-xs text-zinc-200">
                       {m.provider}/{m.model}
                     </td>
-                    <td className="px-4 py-2.5 tabular-nums">{fmtPct(m.passRate)}</td>
+                    <td className="px-4 py-2.5"><span className="flex items-center gap-2"><span className="tabular-nums">{fmtPct(m.passRate)}</span><span className="h-1.5 w-16 overflow-hidden rounded-full bg-zinc-800" role="img" aria-label={"pass rate " + fmtPct(m.passRate)}><span className={"block h-full origin-left " + (m.passRate >= 0.5 ? "bg-emerald-500" : "bg-red-500")} style={{ transform: "scaleX(" + Math.min(1, Math.max(0, m.passRate)) + ")" }} /></span></span></td>
                     <td className="px-4 py-2.5 tabular-nums">{m.avgScore.toFixed(2)}</td>
                     <td className="px-4 py-2.5 tabular-nums">{fmtMs(m.ttftP50Ms)}</td>
                     <td className="px-4 py-2.5 tabular-nums">{m.totalTokens.toLocaleString()}</td>

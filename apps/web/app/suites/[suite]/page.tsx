@@ -42,6 +42,7 @@ export default async function SuitePage({ params }: { params: { suite: string } 
           difficulty: c.difficulty,
           description: c.description,
           validatorType: c.validator.type,
+          repeats: c.repeats,
         }))}
         providers={getProviderStatus()}
       />

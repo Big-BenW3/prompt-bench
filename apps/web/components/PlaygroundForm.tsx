@@ -4,31 +4,15 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { StoredRun } from "harness";
 import type { ProviderStatus } from "@/lib/server";
+import ModelPicker, { defaultTargets, targetKey } from "@/components/ModelPicker";
 import {
   Badge,
   Card,
-  envHintFor,
   fmtInt,
   fmtMs,
   fmtUsd,
   passBadge,
 } from "@/components/ui";
-
-function targetKey(provider: string, model: string) {
-  return `${provider}::${model}`;
-}
-
-function defaultTargets(providers: ProviderStatus[]): Set<string> {
-  const selected = new Set<string>();
-  for (const p of providers) {
-    if (p.id === "mock") {
-      for (const m of p.models) selected.add(targetKey(p.id, m));
-    } else if (p.configured && p.models[0]) {
-      selected.add(targetKey(p.id, p.models[0]));
-    }
-  }
-  return selected;
-}
 
 export default function PlaygroundForm({ providers }: { providers: ProviderStatus[] }) {
   const [system, setSystem] = useState("");
@@ -161,55 +145,7 @@ export default function PlaygroundForm({ providers }: { providers: ProviderStatu
 
         <aside>
           <h2 className="mb-3 text-sm font-medium tracking-wide text-zinc-400 uppercase">Models</h2>
-          <div className="space-y-3">
-            {providers.map((p) => {
-              const enabled = p.configured || p.id === "mock";
-              const hint = envHintFor(p.id);
-              return (
-                <Card key={p.id} className="p-3">
-                  <div className="mb-2 flex items-center justify-between">
-                    <span className="font-mono text-sm font-semibold text-zinc-100">{p.id}</span>
-                    {enabled ? (
-                      <Badge tone="emerald">configured</Badge>
-                    ) : (
-                      <Badge>not configured</Badge>
-                    )}
-                  </div>
-                  {!enabled && hint && (
-                    <p className="mb-2 font-mono text-[11px] text-zinc-500">needs {hint}</p>
-                  )}
-                  <div className="space-y-1.5">
-                    {p.models.map((m) => {
-                      const key = targetKey(p.id, m);
-                      return (
-                        <label
-                          key={m}
-                          className={`flex items-center gap-2 text-sm ${
-                            enabled
-                              ? "cursor-pointer text-zinc-200"
-                              : "cursor-not-allowed text-zinc-600"
-                          }`}
-                        >
-                          <input
-                            type="checkbox"
-                            disabled={!enabled}
-                            checked={enabled && selectedTargets.has(key)}
-                            onChange={() => toggleTarget(p.id, m)}
-                            className="h-4 w-4 accent-emerald-500 disabled:opacity-40"
-                          />
-                          <span className="truncate font-mono text-xs">{m}</span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                </Card>
-              );
-            })}
-            {providers.length === 0 && (
-              <p className="text-sm text-zinc-500">No providers registered.</p>
-            )}
-          </div>
-        </aside>
+          <ModelPicker providers={providers} selected={selectedTargets} onToggle={toggleTarget} />        </aside>
       </div>
 
       {results.length > 0 && (

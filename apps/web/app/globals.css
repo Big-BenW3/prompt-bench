@@ -4,9 +4,13 @@
 
 @layer base {
   body {
-    @apply bg-[#0a0a0b] font-sans text-zinc-100 antialiased;
+    @apply bg-[#0a0a0b] font-sans text-zinc-100 antialiased leading-relaxed;
   }
   ::selection {
     @apply bg-emerald-500/30;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(16 185 129 / 0.7);
+    outline-offset: 2px;
   }
 }

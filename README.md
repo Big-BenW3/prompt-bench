@@ -29,6 +29,23 @@ npm run dev:web          # → http://localhost:3000
 Want to try it with zero keys? The built-in `mock` provider echoes responses locally,
 and [Ollama](https://ollama.com) works with no key at all (`ollama pull llama3.2`).
 
+## Screenshots
+
+Dashboard — provider status, suite bank, and run history at a glance:
+
+![prompt-bench dashboard](screenshots/01-dashboard.png)
+
+Suite run builder — pick cases and models; unconfigured providers stay collapsed:
+
+![Run builder](screenshots/02-suite-run-builder.png)
+
+Live results — streamed matrix, grouped failures, per-model pass rates:
+
+![Run results](screenshots/03-run-results.png)
+
+Playground — one prompt, many models, side by side:
+
+![Playground](screenshots/04-playground.png)
 ## Usage
 
 1. **Add keys** — edit `.env` with any of: OpenAI, Anthropic, Google, OpenRouter, Groq,

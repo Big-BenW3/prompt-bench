@@ -19,6 +19,14 @@ export default async function DashboardPage() {
   ]);
   const providers = getProviderStatus();
   const benchmarksDir = await getBenchmarksDir().catch(() => null);
+  const configuredCount = providers.filter((p) => p.configured).length;
+  const totalCases = suites.reduce((n, s) => n + s.cases.length, 0);
+  const stats = [
+    { label: "Providers configured", value: configuredCount + "/" + providers.length },
+    { label: "Benchmark suites", value: String(suites.length) },
+    { label: "Test cases", value: String(totalCases) },
+    { label: "Runs logged", value: recentRuns.length >= 50 ? "50+" : String(recentRuns.length) },
+  ];
 
   return (
     <div>
@@ -33,6 +41,15 @@ export default async function DashboardPage() {
           Open playground
         </Link>
       </PageHeader>
+
+      <Card className="mb-8 flex flex-wrap">
+        {stats.map((s, i) => (
+          <div key={s.label} className={"min-w-[150px] flex-1 px-4 py-3" + (i > 0 ? " border-l border-zinc-800" : "")}>
+            <p className="text-[11px] tracking-wide text-zinc-500 uppercase">{s.label}</p>
+            <p className="mt-0.5 font-display text-xl font-semibold text-zinc-50 tabular-nums">{s.value}</p>
+          </div>
+        ))}
+      </Card>
 
       {/* Providers */}
       <h2 className="mb-3 text-sm font-medium tracking-wide text-zinc-400 uppercase">

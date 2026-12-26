@@ -3,29 +3,15 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ProviderStatus } from "@/lib/server";
-import { Badge, Card, envHintFor } from "@/components/ui";
+import { Badge, Card } from "@/components/ui";
+import ModelPicker, { defaultTargets, targetKey } from "@/components/ModelPicker";
 
 export interface RunBuilderCase {
   id: string;
   difficulty?: string;
   description?: string;
   validatorType: string;
-}
-
-function targetKey(provider: string, model: string) {
-  return `${provider}::${model}`;
-}
-
-function defaultTargets(providers: ProviderStatus[]): Set<string> {
-  const selected = new Set<string>();
-  for (const p of providers) {
-    if (p.id === "mock") {
-      for (const m of p.models) selected.add(targetKey(p.id, m));
-    } else if (p.configured && p.models[0]) {
-      selected.add(targetKey(p.id, p.models[0]));
-    }
-  }
-  return selected;
+  repeats?: number;
 }
 
 export default function RunBuilder({
@@ -49,9 +35,16 @@ export default function RunBuilder({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const executions = useMemo(
-    () => selectedCases.size * selectedTargets.size * repeats,
-    [selectedCases, selectedTargets, repeats],
+  const executions = useMemo(() => {
+    // Runner honors per-case repeats (c.repeats) over the global setting.
+    const perCase = cases
+      .filter((c) => selectedCases.has(c.id))
+      .reduce((sum, c) => sum + (c.repeats ?? repeats), 0);
+    return perCase * selectedTargets.size;
+  }, [cases, selectedCases, selectedTargets, repeats]);
+
+  const hasRepeatOverrides = cases.some(
+    (c) => selectedCases.has(c.id) && c.repeats !== undefined && c.repeats !== repeats,
   );
 
   function toggleCase(id: string) {
@@ -176,53 +169,7 @@ export default function RunBuilder({
       <aside className="space-y-6">
         <section>
           <h2 className="mb-3 text-sm font-medium tracking-wide text-zinc-400 uppercase">Models</h2>
-          <div className="space-y-3">
-            {providers.map((p) => {
-              const enabled = p.configured || p.id === "mock";
-              const hint = envHintFor(p.id);
-              return (
-                <Card key={p.id} className="p-3">
-                  <div className="mb-2 flex items-center justify-between">
-                    <span className="font-mono text-sm font-semibold text-zinc-100">{p.id}</span>
-                    {enabled ? (
-                      <Badge tone="emerald">configured</Badge>
-                    ) : (
-                      <Badge>not configured</Badge>
-                    )}
-                  </div>
-                  {!enabled && hint && (
-                    <p className="mb-2 font-mono text-[11px] text-zinc-500">needs {hint}</p>
-                  )}
-                  <div className="space-y-1.5">
-                    {p.models.map((m) => {
-                      const key = targetKey(p.id, m);
-                      return (
-                        <label
-                          key={m}
-                          className={`flex items-center gap-2 text-sm ${
-                            enabled ? "cursor-pointer text-zinc-200" : "cursor-not-allowed text-zinc-600"
-                          }`}
-                        >
-                          <input
-                            type="checkbox"
-                            disabled={!enabled}
-                            checked={enabled && selectedTargets.has(key)}
-                            onChange={() => toggleTarget(p.id, m)}
-                            className="h-4 w-4 accent-emerald-500 disabled:opacity-40"
-                          />
-                          <span className="truncate font-mono text-xs">{m}</span>
-                        </label>
-                      );
-                    })}
-                    {p.models.length === 0 && (
-                      <p className="text-xs text-zinc-600">no models</p>
-                    )}
-                  </div>
-                </Card>
-              );
-            })}
-          </div>
-        </section>
+          <ModelPicker providers={providers} selected={selectedTargets} onToggle={toggleTarget} />        </section>
 
         <section>
           <h2 className="mb-3 text-sm font-medium tracking-wide text-zinc-400 uppercase">Run</h2>
@@ -252,7 +199,8 @@ export default function RunBuilder({
             </label>
             <p className="text-xs text-zinc-500">
               <span className="tabular-nums text-zinc-300">{executions}</span> executions ·{" "}
-              {selectedCases.size} cases × {selectedTargets.size} models × {repeats} repeats
+              {selectedCases.size} cases × {selectedTargets.size} models
+              {hasRepeatOverrides ? " · per-case repeats where set" : " × " + repeats + " repeats"}
             </p>
             {error && (
               <p className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
