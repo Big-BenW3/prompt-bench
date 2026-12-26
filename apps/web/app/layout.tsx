@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import type { ReactNode } from "react";
 import "./globals.css";
 
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 const NAV = [
-  { href: "/", label: "Dashboard" },
-  { href: "/#suites", label: "Suites" },
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/dashboard#suites", label: "Suites" },
   { href: "/playground", label: "Playground" },
   { href: "/runs", label: "Runs" },
 ];
@@ -25,9 +26,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className={"flex min-h-[100dvh] flex-col font-sans " + plexSans.variable + " " + plexMono.variable + " " + grotesk.variable}>
         <header className="sticky top-0 z-40 border-b border-zinc-800 bg-[#0a0a0b]/90 backdrop-blur">
           <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-            <Link href="/" className="font-mono text-base font-semibold tracking-tight">
-              prompt<span className="text-emerald-400">-</span>bench
-              <span className="ml-2 hidden text-xs font-normal text-zinc-500 sm:inline">
+            <Link href="/" className="flex items-center gap-2.5 font-display text-base font-semibold tracking-tight text-zinc-50">
+              <Logo size={26} />
+              <span>prompt<span className="text-emerald-400">-</span>bench</span>
+              <span className="ml-1 hidden text-xs font-normal text-zinc-500 sm:inline">
                 local LLM benchmarks
               </span>
             </Link>

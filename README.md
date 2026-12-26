@@ -31,6 +31,10 @@ and [Ollama](https://ollama.com) works with no key at all (`ollama pull llama3.2
 
 ## Screenshots
 
+Landing — rotating globe, one hero, straight into the bench:
+
+![prompt-bench landing](screenshots/00-landing.png)
+
 Dashboard — provider status, suite bank, and run history at a glance:
 
 ![prompt-bench dashboard](screenshots/01-dashboard.png)
