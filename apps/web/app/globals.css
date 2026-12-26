@@ -30,8 +30,26 @@
   animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.hero-float {
+  animation: hero-float 7s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-rise {
+    animation: none;
+  }
+  .hero-float {
     animation: none;
   }
 }
